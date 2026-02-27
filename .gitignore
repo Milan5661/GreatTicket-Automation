@@ -1,0 +1,10 @@
+# Playwright-specific
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# THE MOST IMPORTANT PART:
+# Prevents your login session from being pushed to GitHub
+playwright/.auth/

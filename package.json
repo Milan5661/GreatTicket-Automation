@@ -1,0 +1,28 @@
+{
+  "name": "sauce-demo-js",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "test:login": "playwright test tests/login.spec.js --headed",
+    "test:simple": "playwright test tests/simplified-flow.spec.js --headed",
+    "test:complete": "playwright test tests/complete-flow.spec.js --headed",
+    "test:navigation": "playwright test tests/navigation.spec.js --headed",
+    "test:navigation-extended": "playwright test tests/navigation-extended.spec.js --headed",
+    "test:working": "playwright test tests/login.spec.js tests/simplified-flow.spec.js --headed",
+    "test:all-stable": "playwright test tests/login.spec.js tests/simplified-flow.spec.js tests/complete-flow.spec.js tests/navigation.spec.js --headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^25.2.0"
+  }
+}

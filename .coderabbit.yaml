@@ -1,0 +1,93 @@
+# CodeRabbit Configuration for GreatTicket Test Automation
+
+# Language settings
+language: en-US
+
+# Review settings
+reviews:
+  # Enable automatic reviews on pull requests
+  auto_review: true
+  
+  # Review profile
+  profile: chill
+  
+  # Request changes workflow
+  request_changes_workflow: false
+  
+  # High level summary
+  high_level_summary: true
+  
+  # Poem style summary
+  poem: true
+  
+  # Review status
+  review_status: true
+  
+  # Collapse walkthrough
+  collapse_walkthrough: false
+  
+  # Enable auto-reply
+  auto_reply: true
+
+# Chat settings
+chat:
+  # Enable chat
+  auto_reply: true
+
+# Code review focus areas
+tone_instructions: |
+  Focus on:
+  - Playwright best practices
+  - Test reliability and stability
+  - Page Object Model patterns
+  - Async/await usage
+  - Error handling
+  - Test independence
+  - Selector strategies
+  - Wait strategies
+  - Code maintainability
+
+# Path-based instructions
+path_instructions:
+  - path: "tests/**/*.spec.js"
+    instructions: |
+      Review test files for:
+      - Proper test structure and organization
+      - Correct use of beforeEach/afterEach hooks
+      - Appropriate timeouts
+      - Clear test descriptions
+      - Proper assertions
+      - Test independence
+      - No hardcoded waits (waitForTimeout)
+      
+  - path: "pages/**/*.js"
+    instructions: |
+      Review page object files for:
+      - Proper encapsulation
+      - Reusable methods
+      - Clear method names
+      - Robust selectors
+      - Proper error handling
+      - Wait strategies
+      - No business logic in page objects
+      
+  - path: "playwright.config.js"
+    instructions: |
+      Review configuration for:
+      - Appropriate timeout settings
+      - Correct browser configuration
+      - Proper reporter setup
+      - Security considerations
+      - Performance settings
+
+# Files to ignore
+path_filters:
+  excluded:
+    - "node_modules/**"
+    - "playwright-report/**"
+    - "test-results/**"
+    - "package-lock.json"
+    - "*.md"
+
+# Enable specific checks
+enable_free_tier: true
