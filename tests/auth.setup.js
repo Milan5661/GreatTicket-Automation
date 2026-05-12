@@ -9,7 +9,6 @@ setup('authenticate', async ({ page }) => {
     }
 
     // Best Practice: Use 'domcontentloaded' to avoid waiting for heavy animations
-    // and increase the timeout for the setup phase
     await page.goto('https://greatticket.my/login', { 
         waitUntil: 'domcontentloaded', 
         timeout: 60000 

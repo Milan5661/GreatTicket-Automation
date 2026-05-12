@@ -13,15 +13,12 @@ test.describe('Category Event Counter', () => {
 
     for (const category of categories) {
         test(`Count events for category: ${category.name}`, async ({ page }) => {
-            // Navigate directly to the search page
             await page.goto(`https://greatticket.my/search-events?category=${category.id}`, {
                 waitUntil: 'domcontentloaded' 
             });
 
-            // Target the event cards/links
             const eventCards = page.locator('.events-section .card, .event-item, a:has-text("Details")');
             
-            // Wait for content to settle
             await expect(eventCards.first()).toBeVisible({ timeout: 5000 }).catch(() => {
                 console.log(`No cards visible for ${category.name}`);
             });

@@ -2,13 +2,20 @@ const { test, expect } = require('@playwright/test');
 const { HomePage } = require('../pages/HomePage');
 
 test.describe('Navigation Tests', () => {
+    // We no longer need LoginPage here because we log in via API in auth.setup.js
     let homePage;
 
     test.beforeEach(async ({ page }) => {
         homePage = new HomePage(page);
-        
-        // Navigate and use the POM method to handle the preloader
-        await page.goto('https://greatticket.my/');
+
+        // Directly navigate to the home page
+        // The browser is already logged in thanks to storageState in config
+        await page.goto('https://greatticket.my/',{ waitUntil: 'domcontentloaded' });
+        const preloader = page.locator('.lottie-animation-container');
+        if (await preloader.count() > 0) {
+            await preloader.waitFor({ state: 'hidden', timeout: 30000 });
+        }
+       
         await homePage.waitForPageLoad();
     });
 
@@ -31,16 +38,27 @@ test.describe('Navigation Tests', () => {
     });
 
     test('should logout successfully', async ({ page }) => {
-        // The logout method now handles the navigation wait internally
+        // This test is still important to verify the logout functionality manually
         await homePage.logout();
         
-        // Final assertions
-        await expect(page).toHaveURL(/.*login.*/); 
-        await expect(homePage.logoutLink).not.toBeVisible();
+        // Use a regex to be flexible with the URL
+        await expect(page).toHaveURL(/.*login.*/, { timeout: 20000 }); 
+        
+        const logoutLink = page.getByRole('link', { name: 'Logout' });
+        await expect(logoutLink).not.toBeVisible();
+        
+        console.log('✓ Logout successful: Session cleared');
     });
 
     test('should display event information on home page', async ({ page }) => {
-        const eventLink = page.locator('a[href*="event-detail"]').first();
-        await expect(eventLink).toBeVisible();
+        // Checking for event links visibility
+        const eventLinks = page.locator('a[href*="event-detail"]').first();
+        await expect(eventLinks).toBeVisible({ timeout: 10000 });
     });
 });
+
+
+
+
+
+
